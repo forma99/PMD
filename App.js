@@ -17,6 +17,12 @@ import ProfileDetailScreen from './src/screens/ProfileDetailScreen';
 import ChatScreen from './src/screens/ChatScreen';
 import BuyCreditsScreen from './src/screens/BuyCreditsScreen';
 import PaymentScreen from './src/screens/PaymentScreen';
+import MyConversationsScreen from './src/screens/MyConversationsScreen';
+import CreateProfileScreen from './src/screens/CreateProfileScreen';
+
+
+
+
 
 const Stack = createStackNavigator();
 
@@ -33,11 +39,11 @@ export default function App() {
 
         // Vérifier si l'utilisateur est déjà connecté
         const { data: { session }, error } = await supabase.auth.getSession();
-        
+
         if (error) {
           console.error('Erreur session:', error.message);
         }
-        
+
         setSession(session);
       } catch (error) {
         console.error('Erreur initialisation:', error);
@@ -115,16 +121,28 @@ export default function App() {
                 })}
               />
               <Stack.Screen
-  name="BuyCredits"
-  component={BuyCreditsScreen}
-  options={{ title: 'Acheter des crédits' }}
-/>
+                name="MyConversations"
+                component={MyConversationsScreen}
+                options={{ title: '💬 Mes discussions' }}
+              />
 
-<Stack.Screen
-  name="Payment"
-  component={PaymentScreen}
-  options={{ title: 'Paiement sécurisé' }}
+              <Stack.Screen
+  name="CreateProfile"
+  component={CreateProfileScreen}
+  options={{ title: 'Créer mon profil' }}
 />
+              <Stack.Screen
+                name="BuyCredits"
+                component={BuyCreditsScreen}
+                options={{ title: 'Acheter des crédits' }}
+              />
+
+              <Stack.Screen
+                name="Payment"
+                component={PaymentScreen}
+                options={{ title: 'Paiement sécurisé' }}
+              />
+              
             </>
           )}
         </Stack.Navigator>

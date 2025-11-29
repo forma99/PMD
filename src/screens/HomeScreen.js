@@ -136,8 +136,7 @@ export default function HomeScreen({ navigation }) {
         <TouchableOpacity
           style={styles.myUnlocksButton}
           onPress={() => {
-            // Navigation vers mes contacts (à créer)
-            console.log('Mes contacts');
+            navigation.navigate('MyConversations');
           }}
         >
           <Text style={styles.myUnlocksButtonText}>💬 Mes contacts</Text>
@@ -177,8 +176,7 @@ export default function HomeScreen({ navigation }) {
       <TouchableOpacity
         style={styles.createProfileButton}
         onPress={() => {
-          console.log('Créer mon profil');
-          // navigation.navigate('CreateProfile');
+          navigation.navigate('CreateProfile');
         }}
       >
         <Text style={styles.createProfileText}>+ Créer mon profil</Text>
